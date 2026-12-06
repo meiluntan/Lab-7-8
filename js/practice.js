@@ -38,7 +38,7 @@ const places =["Toronto", "Mississauga", "Oakville", "Vancouver", "Chicago"];
 show(`Number of places: ${places.length}`);
 show(`Last place: ${places[places.length - 1]}`);
 for (const place of places){
-  show(`City: ${places}`);
+  show(`City: ${place}`);
 }
 
 
