@@ -2,13 +2,11 @@
 // If you use an AI tool, describe how you used it in a comment here.
 
 // PART B: CHANGE THE PAGE
-// - Set the h1 (#pageTitle) text to a title of your choice.
+// Sets the page heading
 const pageTitle = document.querySelector("#pageTitle");
 pageTitle.textContent = "Campus Cafe: Menu of the Day";
 
-// - Hide note button (#noteBtn): toggle the class d-none on #note,
-//   change the button text between "Hide note" and "Show note",
-//   and update aria-expanded.
+// Shows or hides the welcome note and updates the button text and aria-expanded
 const note = document.querySelector("#note");
 const noteBtn = document.querySelector("#noteBtn");
 function toggleNote(){
@@ -20,8 +18,8 @@ function toggleNote(){
 noteBtn.addEventListener("click", toggleNote);
 
 
-// - Dark mode button (#themeBtn): switch data-bs-theme on <html>
-//   between "light" and "dark", change its text, and update aria-pressed.
+// Switches between light and dark mode
+// Updates the button text and aria-pressed 
 const html = document.documentElement;
 const themeBtn = document.querySelector("#themeBtn");
 function toggleTheme(){
@@ -35,11 +33,11 @@ themeBtn.addEventListener("click", toggleTheme);
 
 
 // PART C: CARDS FROM THE ARRAY
-
 const tourList = document.querySelector("#tourList");
 const savedCount = document.querySelector("#savedCount");
 
-// - priceLabel(price): "Free" if 0, "Under $5" if less than 5, else "$" + price.
+
+// Turns a price into Free, Under 5, or a dollar amoun t
 function priceLabel(price){
     if (price === 0){
         return "Free";
@@ -50,12 +48,9 @@ function priceLabel(price){
     }
 }
 
-// - cardHTML(item): returns the HTML for one card
-//   (col-12 md:col-6 lg:col-4, card h-100, card-body).
-//   It shows title, category, priceLabel(price) and a Save button with
-//   class "save-btn", a data-id, and aria-pressed="false".
+// Builds the html for one menu card with a save button
 function cardHTML(item){
-    return
+    return`
     <div class = "col-12 md:col-6 lg:col-4">
         <div class = "card h-100">
             <div class = "card-body">
@@ -65,13 +60,14 @@ function cardHTML(item){
                 <button type = "button" class = "save-btn" data-id = "${item.id}" aria-pressed = "false">Save</button>
             </div>
         </div>
-    </div>;
+    </div>`;
 }
 
 
-// - Draw the cards into #tourList with map and join.
-// - Save buttons toggle is-saved, the text Save / Saved and aria-pressed.
-//   #savedCount always shows how many items are saved.
+// Builds the html for one menu card with a save button
+// Draws all the cards on the page using map and join
+// Counts how many items are saved and shows the numbner
+// Handles save button clicks: toggles saved, the button text and aria-pressed
 function renderCards(){
     tourList.innerHTML = items.map(cardHTML).join("");
 }
@@ -86,6 +82,7 @@ function handleSaveClick(event){
         return;
     }
     button.classList.toggle("is-saved");
+    const isSaved = button.classList.contains("is-saved");
     button.textContent = isSaved ? "Saved" : "Save";
     button.setAttribute("aria-pressed", String(isSaved));
     updateSavedCount();

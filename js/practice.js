@@ -11,6 +11,7 @@ function show(text) {
 
 
 // Task 1: Variables
+// Saves my name and city, adds one visit, and shows a greeting
 const myName = "Mei";
 const city = "Mississauga";
 let visits = 0;
@@ -19,6 +20,7 @@ show(`Hello, ${myName} from ${city}. Visits: ${visits}.`);
 
 
 // Task 2: Function and if (ticketLabel)
+// Gives back Child, Adult or Senior depending on the input age
 function ticketLabel(age){
   if (age < 12){
     return "Child";
@@ -34,6 +36,7 @@ show(`Age 70: ${ticketLabel(70)}`);
 
 
 // Task 3: Array of places
+// Shows the number of places, the last place and then each place using a for loop
 const places =["Toronto", "Mississauga", "Oakville", "Vancouver", "Chicago"];
 show(`Number of places: ${places.length}`);
 show(`Last place: ${places[places.length - 1]}`);
@@ -43,6 +46,7 @@ for (const place of places){
 
 
 // Task 4: Array of objects
+// Shows each product's name and price
 const products = [
   {title: "Apple", category: "Fruits", price: 2},
   {title: "Pepsi", category: "Drinks", price: 3},
@@ -55,6 +59,7 @@ for (const item of products){
 
 
 // Task 5: Function with a loop (totalPrice)
+// Calculates the prices of all of the products and returns the total
 function totalPrice(items){
   let total = 0;
   for (const item of items){
