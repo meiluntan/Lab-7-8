@@ -11,23 +11,31 @@ const note = document.querySelector("#note");
 const noteBtn = document.querySelector("#noteBtn");
 function toggleNote(){
     note.classList.toggle("d-none");
-    const isHidden = note.classList.contains("d-none");
-    noteBtn.textContent = isHidden ? "Show note" : "Hide note";
-    noteBtn.setAttribute("aria-expanded", String(!isHidden));
+    if (note.classList.contains("d-none")){
+        noteBtn.textContent = "Show note";
+        noteBtn.setAttribute("aria-expanded", "false");  
+    } else {
+        note.Btn.textContent = "Hide note";
+        noteBtn.setAttribute("aria-expanded", "true");
+    }
 }
 noteBtn.addEventListener("click", toggleNote);
 
 
 // Switches between light and dark mode
 // Updates the button text and aria-pressed 
-const html = document.documentElement;
+const html = document.querySelector("html");
 const themeBtn = document.querySelector("#themeBtn");
 function toggleTheme(){
-    const isDark = html.getAttribute("data-bs-theme") === "dark";
-    const newTheme = isDark ? "light" : "dark";
-    html.setAttribute("data-bs-theme", newTheme);
-    themeBtn.textContent = newTheme === "dark" ? "Light mode" : "Dark mode";
-    themeBtn.setAttribute("aria-pressed", String(newTheme === "dark"));
+    if (html.getAttribute("data-bs-theme") === "light"){
+        html.setAttribute("data-bs-theme", "dark");
+        themeBtn.textContent = "Light mode";
+        themeBtn.setAttribute("aria-pressed", "true");
+    } else {
+        html.setAttribute("data-bs-theme", "light");
+        themeBtn.textContent = "Dark mode";
+        themeBtn.setAttribute("aria-pressed", "false");
+    }
 }
 themeBtn.addEventListener("click", toggleTheme);
 
@@ -81,9 +89,13 @@ function handleSaveClick(event){
         return;
     }
     button.classList.toggle("is-saved");
-    const isSaved = button.classList.contains("is-saved");
-    button.textContent = isSaved ? "Saved" : "Save";
-    button.setAttribute("aria-pressed", String(isSaved));
+    if (button.classList.contains("is-saved")){
+        button.textContent = "Saved";
+        button.setAttribute("aria-pressed", "true");
+    } else {
+        button.textContent = "Save";
+        button.setAttribute("aria-pressed", "false");
+    }
     updateSavedCount();
 }
 
