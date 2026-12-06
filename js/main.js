@@ -64,18 +64,17 @@ function cardHTML(item){
 }
 
 
-// Builds the html for one menu card with a save button
 // Draws all the cards on the page using map and join
-// Counts how many items are saved and shows the numbner
-// Handles save button clicks: toggles saved, the button text and aria-pressed
 function renderCards(){
     tourList.innerHTML = items.map(cardHTML).join("");
 }
 
+// Counts how many items are saved and shows the numbner
 function updateSavedCount(){
     savedCount.textContent = tourList.querySelectorAll(".save-btn.is-saved").length;
 }
 
+// Handles save button clicks: toggles saved, the button text and aria-pressed
 function handleSaveClick(event){
     const button = event.target.closest(".save-btn");
     if (!button){
